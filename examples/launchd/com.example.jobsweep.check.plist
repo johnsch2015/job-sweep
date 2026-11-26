@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Example only: replace /path/to/job-sweep with the absolute repo path.
+         launchd does not expand ~ or environment variables. -->
+    <key>Label</key>
+    <string>com.example.jobsweep.check</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/path/to/job-sweep/scripts/check_sweep.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/path/to/job-sweep</string>
+
+    <!-- Example: 06:25 on sweep days, to report whether that night's run completed.
+         Keep these Weekdays in sync with com.example.jobsweep.plist. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>6</integer>
+            <key>Minute</key><integer>25</integer>
+        </dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/path/to/job-sweep/sweep_logs/check.out</string>
+    <key>StandardErrorPath</key>
+    <string>/path/to/job-sweep/sweep_logs/check.err</string>
+</dict>
+</plist>

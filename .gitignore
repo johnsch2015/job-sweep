@@ -1,0 +1,28 @@
+# --- Secrets: never commit ---------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Private configuration (copy config.example.py to config.py) ------
+config.py
+
+# --- Runtime state written by the sweep -------------------------------
+# files/ holds .env plus seen/surfaced/dead-URL state; sweep_logs/ holds run logs.
+files/
+sweep_logs/
+DECISIONS_LATEST.md
+*.log
+*.lock
+MIRROR_TEST_ONCE
+_workday_found*.json
+
+# --- Python -------------------------------------------------------------
+venv/
+__pycache__/
+*.pyc
+
+# --- OS -----------------------------------------------------------------
+.DS_Store
+
+# --- Local backups (contain unscrubbed text) ---------------------------
+*.bak*

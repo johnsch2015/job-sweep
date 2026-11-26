@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Example only: replace /path/to/job-sweep with the absolute repo path.
+         launchd does not expand ~ or environment variables. -->
+    <key>Label</key>
+    <string>com.example.jobsweep</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/path/to/job-sweep/scripts/run_sweep.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/path/to/job-sweep</string>
+
+    <!-- Weekday: 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat 0=Sun -->
+    <!-- Example schedule: Mon/Wed/Fri at 01:00, so a multi-hour run finishes before morning. -->
+    <!-- Edit this block to change the run days. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>1</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>3</integer>
+            <key>Hour</key><integer>1</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>5</integer>
+            <key>Hour</key><integer>1</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+    </array>
+
+    <!-- Deliberately NOT set: KeepAlive.
+         With KeepAlive=true, launchd restarts the script every time it exits,
+         so a failing script loops indefinitely. A scheduled one-shot must not use it. -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/path/to/job-sweep/sweep_logs/launchd.out</string>
+    <key>StandardErrorPath</key>
+    <string>/path/to/job-sweep/sweep_logs/launchd.err</string>
+</dict>
+</plist>
